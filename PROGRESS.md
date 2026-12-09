@@ -1,6 +1,10 @@
 # CardFitSG continuous improvement log
 
-Last updated: 2026-10-15
+Last updated: 2026-12-09
+
+## 2026-12-09 — Catalog recheck
+
+Reviewed all six cards against official issuer pages and terms. Removed the expired UOB Absolute Samsonite gift and refreshed the SC Simply Cash and UOB One offer notes. Catalog asOf is 2026-12-09 and reviewBy is 2026-12-28. Version 2026.12.09.1. [Issuer review](docs/CATALOG_REVIEW_2026-12-09.md).
 
 ## 2026-10-15 — Small ghost icon standard
 

@@ -2,13 +2,13 @@
   "meta": {
     "currency": "SGD",
     "market": "Singapore",
-    "asOf": "2026-11-04",
-    "reviewBy": "2026-11-27",
-    "ratesNote": "Rates, fees and modeled offers reviewed against official issuer pages and terms on 2026-11-04. OCBC 365 earns a dated S$365 welcome award for applications from 1 November to 31 December 2026 (S$800 qualifying spend within 60 days); October applications retain S$300. UOB Absolute renews its non-cash Samsonite gift for applications and approvals from 1 to 30 November 2026, requiring S$1,000 in each of two consecutive approval-month periods. The gift stays outside rankings. OCBC INFINITY retains its S$288 bonus cap; AMEX retains 3% for six months on up to S$5,000. No card-only signup award is modeled for SC Simply Cash or UOB One. The revised OCBC 365 earn rates and S$160 cap apply from 1 November 2026 by posting date; Watsons 3% ends 31 March 2027. Generic estimates apply earn terms in force on the calculation date to the whole horizon. Category-specific, registered and bundled-account offers are excluded unless explicitly modeled. Verify qualifying spend, application channel and current terms before applying.",
+    "asOf": "2026-12-09",
+    "reviewBy": "2026-12-28",
+    "ratesNote": "Rates, fees and modeled offers reviewed against official issuer pages and terms on 2026-12-09. OCBC 365 earns a dated S$365 welcome award for applications from 1 November to 31 December 2026 (S$800 qualifying spend within 60 days); October applications retain S$300. OCBC INFINITY's S$288 bonus cap offer runs through 31 December 2026. UOB Absolute's Samsonite gift ended 30 November 2026 and UOB lists no replacement. AMEX retains 3% for six months on up to S$5,000. No card-only signup award is modeled for SC Simply Cash or UOB One. The revised OCBC 365 earn rates and S$160 cap apply from 1 November 2026 by posting date; Watsons 3% ends 31 March 2027. Generic estimates apply earn terms in force on the calculation date to the whole horizon. Category-specific, registered and bundled-account offers are excluded unless explicitly modeled. Verify qualifying spend, application channel and current terms before applying.",
     "disclaimer": "Rates, promos, and fees change. Always verify on the issuer's official page before applying. This tool is educational, not financial advice.",
     "sources": [
       "https://www.ocbc.com/personal-banking/cards/infinity-unlimited-cashback-card.page",
-      "https://www.uob.com.sg/personal/cards/cashback/absolute-cashback-card.page",
+      "https://www.uob.com.sg/personal/promotions/cards/sign-up-offers/index.page",
       "https://www.americanexpress.com/sg/credit-cards/true-cashback-card/",
       "https://www.sc.com/sg/credit-cards/simply-cash-credit-card/",
       "https://www.uob.com.sg/personal/cards/cashback/one-card.page",
@@ -47,6 +47,7 @@
     {
       "id": "uob-absolute",
       "name": "UOB Absolute Cashback",
+      "officialUrl": "https://www.uob.com.sg/personal/cards/cashback/absolute-cashback-card.page",
       "issuer": "UOB",
       "network": "Amex",
       "style": "flat",
@@ -59,20 +60,16 @@
       "fussFreeScore": 98,
       "acceptanceScore": 72,
       "signup": {
-        "activeThrough": "2026-11-30",
-        "minSpend": 2000,
-        "windowDays": 60,
-        "minSpendPerMonth": 1000,
-        "spendMonths": 2,
+        "activeThrough": null,
+        "minSpend": 0,
+        "windowDays": null,
         "newToIssuerMonths": 6,
-        "termsUrl": "https://www.uob.com.sg/assets/web-resources/personal/pdf/cards/cashback/absolute-cashback-card/uob-absolute-cashback-card-welcome-gift-cmpg-tncs.pdf",
         "cashReward": 0,
-        "giftValueEst": 600,
-        "notes": "UOB Absolute promotion 1 to 30 November 2026 (apply and be approved in November): new-to-UOB principal cardmembers with no UOB principal card during the six months preceding the start of the promotion receive a Samsonite EVOA Z Spinner 25-inch Expandable (worth S$600) after at least S$1,000 eligible spend in each of the first 2 consecutive periods starting on the approval date (for approval on 10 November: 10 November–9 December and 10 December–9 January). Non-cash and not used for ranking."
+        "notes": "The 1–30 November 2026 Samsonite promotion ended. UOB's official product page and Credit Card Sign-up Offers index list no replacement as of 2026-12-09."
       },
       "exclusionsNote": "Base model excludes the temporary 0.3% contactless bonus from 4 August 2026 through 31 January 2027. Selected local categories earn 0.3%; from 4 September 2026, selected overseas categories and Grab wallet top-ups also earn 0.3%. Confirm current terms.",
       "pros": ["Highest simple flat rate among major banks (~1.7%)", "No min spend", "Best long-term keeper for fuss-free users"],
-      "cons": ["American Express acceptance gaps", "Signup is non-cash", "Fee after year 1 if kept"],
+      "cons": ["American Express acceptance gaps", "Fee after year 1 if kept"],
       "bestFor": ["long_term", "fuss_free", "daily_spend"]
     },
     {
@@ -125,7 +122,7 @@
         "windowDays": null,
         "newToIssuerMonths": 12,
         "cashReward": 0,
-        "notes": "The April 2025 to September 2026 new-to-SC card promotion (S$100 cashback plus Samsonite) ended on 30 September 2026. The October 2026 to February 2027 Spend and Save promotion pays NVIDIA shares only with a bundled Bonus$aver account, S$20,000+ fresh funds and an SC Online Trading account, so no card signup value is modeled."
+        "notes": "The April 2025 to September 2026 new-to-SC card promotion (S$100 cashback plus Samsonite) ended on 30 September 2026. Spend and Save runs from 1 October 2026 to 1 February 2027 and offers Amazon shares. Up to three shares require S$1,000 Simply Cash spend, S$50,000 in fresh funds in a Bonus$aver account and a new SC Online Trading account within 30 days. The S$20,000 fresh-funds tier earns one share. No card-only signup value is modeled."
       },
       "exclusionsNote": "Standard exclusions may apply.",
       "pros": ["Simple flat cashback", "No monthly minimum", "Widely accepted"],
@@ -158,7 +155,7 @@
         "windowDays": null,
         "newToIssuerMonths": 6,
         "cashReward": 0,
-        "notes": "UOB's July to September 2026 acquisition promotion (S$100 Samsung e-voucher) ended on 30 September 2026, and UOB's official sign-up offers page reviewed on 4 November 2026 still advertises only that ended offer. No signup value is modeled."
+        "notes": "UOB's official sign-up offers index lists an overseas dining and shopping promotion for existing principal cardholders from 1 November 2026 to 31 January 2027. Online registration and S$2,000 in overseas spend are required for an extra 2.67% cashback capped at S$120. No new-customer signup award is modeled."
       },
       "exclusionsNote": "Generic-spend estimates model only the fixed S$60/S$100/S$200 quarterly award. Not modeled: additional partner, grocery, and Singapore Power utilities cashback; category lists, caps, and tiers change frequently.",
       "pros": ["High % when optimized", "Popular among active optimizers"],

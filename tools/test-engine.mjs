@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import vm from "node:vm";
 
+import { NOVEMBER_ABSOLUTE_SIGNUP } from "./fixtures/november-absolute-signup.mjs";
+
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const db = JSON.parse(readFileSync(join(root, "data/cards.json"), "utf8"));
 const src = readFileSync(join(root, "js/engine.js"), "utf8");
@@ -115,14 +117,14 @@ console.log("CardFitSG engine tests\n");
   );
 }
 
-// Official issuer audit snapshot (2026-11-04)
+// Official issuer audit snapshot (2026-12-09)
 {
   const byId = Object.fromEntries(db.cards.map((card) => [card.id, card]));
-  assert(db.meta.asOf === "2026-11-04", "catalog audit date is current");
-  assert(db.meta.reviewBy === "2026-11-27", "catalog review precedes the earliest offer end");
+  assert(db.meta.asOf === "2026-12-09", "catalog audit date is current");
+  assert(db.meta.reviewBy === "2026-12-28", "catalog review precedes the earliest offer end");
   assert(
     db.meta.sources.length === 6 && db.meta.sources.every((source) => /ocbc\.com|uob\.com\.sg|americanexpress\.com|sc\.com/.test(source)),
-    "catalog cites one official issuer page per card"
+    "catalog cites one official issuer source per card"
   );
   assert(byId["ocbc-infinity"].network === "Mastercard", "Infinity uses the official Mastercard network");
   assert(byId["ocbc-infinity"].signup.activeThrough === "2026-12-31", "Infinity October–December 2026 welcome window is current");
@@ -137,12 +139,17 @@ console.log("CardFitSG engine tests\n");
       byId["ocbc-365"].signup.newToIssuerMonths === 12,
     "OCBC signup value requires twelve months without a principal OCBC card"
   );
+  assert(
+    db.meta.sources[db.cards.indexOf(byId["uob-absolute"])] === "https://www.uob.com.sg/personal/promotions/cards/sign-up-offers/index.page" &&
+      byId["uob-absolute"].officialUrl === "https://www.uob.com.sg/personal/cards/cashback/absolute-cashback-card.page",
+    "Absolute cites the official signup index and retains its product link"
+  );
   assert(byId["uob-absolute"].network === "Amex", "Absolute uses the official Amex network");
   assert(
-    byId["uob-absolute"].signup.giftValueEst === 600 &&
+    byId["uob-absolute"].signup.giftValueEst == null &&
       byId["uob-absolute"].signup.cashReward === 0 &&
-      byId["uob-absolute"].signup.activeThrough === "2026-11-30",
-    "Absolute November 2026 non-cash gift is current and stays out of the ranked net"
+      byId["uob-absolute"].signup.activeThrough === null,
+    "Absolute has no current signup cash or gift"
   );
   assert(
     byId["uob-absolute"].signup.newToIssuerMonths === 6 &&
@@ -1161,21 +1168,28 @@ function assertReconciled(score, msg) {
   }
 }
 
-// The October UOB gift requires spend in each period, not just an aggregate.
+// The November gift requires qualifying spend in both approval-month periods.
+
 {
-  const absolute = db.cards.find(card => card.id === "uob-absolute");
-  const scenario = { oneOff: 2000, monthly: 0, months: 12, asOf: "2026-10-06" };
+  const liveAbsolute = db.cards.find(card => card.id === "uob-absolute");
+  const absolute = { ...liveAbsolute, signup: NOVEMBER_ABSOLUTE_SIGNUP };
+  const scenario = { oneOff: 2000, monthly: 0, months: 12, asOf: "2026-11-30" };
+  const qualifying = { ...scenario, oneOff: 0, monthly: 1000 };
+  const lapsed = E.scoreCard(absolute, { ...qualifying, asOf: "2026-12-01" });
+  assert(lapsed.breakdown.giftValueEst === 0 && lapsed.signupCash === 0, "November Samsonite gift expires after 30 November");
+  const live = E.scoreCard(liveAbsolute, { ...qualifying, asOf: "2026-12-09" });
+  assert(live.breakdown.giftValueEst === 0 && live.signupCash === 0, "December live Absolute offers no gift or signup cash even with qualifying November spend");
   const oneOff = E.scoreCard(absolute, scenario);
   assert(oneOff.breakdown.giftValueEst === 0, "one S$2,000 purchase cannot satisfy two UOB spend months");
   assert(oneOff.warnings.some(note => /each of 2 consecutive months/.test(note)), "UOB monthly shortfall is explained");
   assert(E.scoreCard(absolute, { ...scenario, monthly: 500 }).breakdown.giftValueEst === 0, "large first-month spend cannot cover a deficient second month");
-  const eligible = E.scoreCard(absolute, { ...scenario, oneOff: 0, monthly: 1000 });
+  const eligible = E.scoreCard(absolute, qualifying);
   assert(eligible.breakdown.giftValueEst === 600 && eligible.signupCash === 0, "two qualifying UOB months disclose only the separate non-cash gift");
   assert(E.scoreCard(absolute, { ...scenario, monthly: 1000, months: 1 }).breakdown.giftValueEst === 0, "one-month horizon cannot satisfy two-month acquisition terms");
   const malformed = structuredClone(absolute);
   delete malformed.signup.spendMonths;
   assert(!E.validateCatalog({ ...db, cards: db.cards.map(card => card.id === absolute.id ? malformed : card) }).valid, "incomplete monthly signup metadata fails catalog validation");
-  assert(E.scoreCard(malformed, scenario).breakdown.giftValueEst === 0, "direct scoring fails closed for incomplete monthly signup metadata");
+  assert(E.scoreCard(malformed, qualifying).breakdown.giftValueEst === 0, "direct scoring fails closed for incomplete monthly signup metadata");
   const shortWindow = structuredClone(absolute);
   shortWindow.signup.windowDays = 30;
   assert(!E.validateCatalog({ ...db, cards: db.cards.map(card => card.id === absolute.id ? shortWindow : card) }).valid, "signup window must cover its required monthly periods");
