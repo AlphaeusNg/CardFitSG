@@ -4,6 +4,8 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
+import { NOVEMBER_ABSOLUTE_SIGNUP } from "./fixtures/november-absolute-signup.mjs";
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = JSON.parse(readFileSync(resolve(root, "data/cards.json"), "utf8"));
 const engineSource = readFileSync(resolve(root, "js/engine.js"), "utf8");
@@ -342,16 +344,24 @@ async function boot(
   );
 }
 
+function novemberAbsoluteCatalog() {
+  const fixture = structuredClone(catalog);
+  fixture.meta.asOf = "2026-11-04";
+  fixture.meta.reviewBy = "2026-11-27";
+  fixture.cards.find((card) => card.id === "uob-absolute").signup = structuredClone(NOVEMBER_ABSOLUTE_SIGNUP);
+  return fixture;
+}
+
 {
   const result = await boot(
     {
       ok: true,
       status: 200,
       async json() {
-        return JSON.parse(JSON.stringify(catalog));
+        return novemberAbsoluteCatalog();
       },
     },
-    { recentIssuers: ["UOB"] }
+    { recentIssuers: ["UOB"], todayYmd: "2026-11-30" }
   );
   assert.equal(
     result.scenarios[0].existingIssuers.join(","),
@@ -363,11 +373,30 @@ async function boot(
     0,
     "composed app ranking excludes UOB signup value from recent issuer history"
   );
+  assert.equal(
+    result.recommendations[0].ranked.find((score) => score.card.id === "uob-absolute").breakdown.giftValueEst,
+    0,
+    "recent issuer history excludes the November Absolute gift"
+  );
   assert.match(
     result.elements.ranked.innerHTML,
     /current or recent UOB card/i,
     "recent issuer exclusion is visible in the ranking"
   );
+}
+
+{
+  const search = "?oneOff=0&monthly=1000&months=12&amex=1&goal=keep";
+  const bootAbsolute = (fixture, todayYmd) => boot(
+    { ok: true, status: 200, async json() { return fixture; } },
+    { search, todayYmd }
+  );
+  const november = await bootAbsolute(novemberAbsoluteCatalog(), "2026-11-30");
+  const december = await bootAbsolute(structuredClone(catalog), "2026-12-09");
+  const absolute = (result) => result.recommendations[0].ranked.find((score) => score.card.id === "uob-absolute");
+  assert.equal(absolute(november).breakdown.giftValueEst, 600, "the November fixture still awards the gift in the app");
+  assert.equal(absolute(december).breakdown.giftValueEst, 0, "the live catalog awards no Absolute gift in December");
+  assert.equal(absolute(december).signupCash, 0, "the live catalog awards no Absolute signup cash in December");
 }
 
 {
@@ -978,10 +1007,10 @@ for (const months of [0, -6, 18, 36, 12.5, "24"]) {
       ok: true,
       status: 200,
       async json() {
-        return JSON.parse(JSON.stringify(catalog));
+        return novemberAbsoluteCatalog();
       },
     },
-    { search: "?oneOff=3500&monthly=1200&hold=ocbc-infinity&issuers=UOB" }
+    { search: "?oneOff=3500&monthly=1200&hold=ocbc-infinity&issuers=UOB", todayYmd: "2026-11-30" }
   );
   assert.deepEqual(
     result.elements.existingBoxes.filter((box) => box.checked).map((box) => box.value),
@@ -1012,6 +1041,11 @@ for (const months of [0, -6, 18, 36, 12.5, "24"]) {
     result.recommendations.at(-1).ranked.find((score) => score.card.id === "uob-absolute").signupCash,
     0,
     "shared UOB history excludes UOB signup cash"
+  );
+  assert.equal(
+    result.recommendations.at(-1).ranked.find((score) => score.card.id === "uob-absolute").breakdown.giftValueEst,
+    0,
+    "shared UOB history excludes the November Absolute gift"
   );
   const encoded = result.sandbox.window.CardFitApp.scenarioSearch(result.scenarios.at(-1));
   assert.match(encoded, /hold=ocbc-infinity/, "canonical share URL keeps held cards");
