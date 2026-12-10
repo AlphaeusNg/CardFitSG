@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-10
 
+## 2026-12-10 — Installable app icon
+
+Added a scalable manifest icon based on the existing SG favicon so browsers can use it when installing CardFitSG. Version 2026.12.10.2.
+
 ## 2026-12-10 — Top-fit dock accessibility
 
 The dock's accessible name starts with its visible summary. A labelled navigation landmark carries the dock's sticky positioning and follows the header as it hides and reappears. Version 2026.12.10.1.

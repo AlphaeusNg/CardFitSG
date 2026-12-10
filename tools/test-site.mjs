@@ -55,6 +55,12 @@ const manifest = JSON.parse(readFileSync(resolve(root, "manifest.webmanifest"), 
 assert.equal(manifest.start_url, "./", "manifest start_url must remain project-relative");
 assert.equal(manifest.display, "standalone", "manifest must use standalone display mode");
 assert.match(manifest.theme_color, /^#[0-9a-f]{6}$/i, "manifest theme_color must be a hex colour");
+const installIcon = manifest.icons?.find(({ src, sizes, type, purpose }) =>
+  typeof src === "string" && src.endsWith(".svg") && !isExternal(src) &&
+  sizes === "any" && type === "image/svg+xml" && purpose === "any"
+);
+assert(installIcon, "manifest must include a local, scalable SVG install icon");
+assertLocalTarget("manifest.webmanifest", installIcon.src);
 
 const index = readFileSync(resolve(root, "index.html"), "utf8");
 assert.match(index, /id="asof-label"/, "as-of date label remains for the catalog stamp");
