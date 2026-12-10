@@ -109,8 +109,13 @@ function makeDocument(existingCardIds = [], recentIssuers = []) {
   );
   elements.fatal.hidden = true;
   elements["catalog-review-banner"].hidden = true;
-  elements["top-fit-dock"].hidden = true;
-  elements["top-fit-dock"].textContent = "Top fit";
+  const dock = elements["top-fit-dock"];
+  const dockAttrs = new Map();
+  dock.hidden = true;
+  dock.textContent = "Top fit";
+  dock.getAttribute = (name) => dockAttrs.get(name) ?? null;
+  dock.setAttribute = (name, value) => dockAttrs.set(name, value);
+  dock.removeAttribute = (name) => dockAttrs.delete(name);
   elements.oneOff.value = "3500";
   elements.monthly.value = "1200";
   elements["spend-status"].textContent = "";
@@ -466,6 +471,8 @@ function novemberAbsoluteCatalog() {
     new RegExp(`Top fit · ${result.recommendations[0].primary.card.name} · S\\$.+ · .+%`),
     "dock summarizes the top card, net, and rate"
   );
+  const dock = result.elements["top-fit-dock"];
+  assert.ok(dock.getAttribute("aria-label")?.startsWith(dock.textContent), "dock's accessible name starts with its visible text");
   assert.match(result.elements.plan.innerHTML, /plan-steps/, "action plan renders");
   assert.equal(result.elements["site-version"].textContent, "test-version", "version renders");
   assert.equal(result.elements["spend-status"].textContent, "", "in-range spend stays quiet");
@@ -614,6 +621,7 @@ function novemberAbsoluteCatalog() {
   result.elements.monthly.value = "0";
   result.sandbox.window.CardFitApp.run();
   assert.equal(result.elements["top-fit-dock"].hidden, true, "dock hides when spend is empty");
+  assert.equal(result.elements["top-fit-dock"].getAttribute("aria-label"), null, "hidden dock clears its accessible label");
 }
 
 {

@@ -1,6 +1,10 @@
 # CardFitSG continuous improvement log
 
-Last updated: 2026-12-09
+Last updated: 2026-12-10
+
+## 2026-12-10 — Top-fit dock accessibility
+
+The dock's accessible name starts with its visible summary. A labelled navigation landmark carries the dock's sticky positioning and follows the header as it hides and reappears. Version 2026.12.10.1.
 
 ## 2026-12-09 — Catalog recheck
 

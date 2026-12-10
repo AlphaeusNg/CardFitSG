@@ -96,13 +96,19 @@ a:hover {
   pointer-events: auto;
 }
 
+.top-fit-nav {
+  position: sticky;
+  top: var(--topbar-h, 3.75rem);
+  z-index: 19;
+  transition: top 0.22s ease;
+}
+.topbar.is-scroll-hidden + .top-fit-nav {
+  top: 0;
+}
 .top-fit-dock {
   display: flex;
   align-items: center;
   justify-content: center;
-  position: sticky;
-  top: var(--topbar-h, 3.75rem);
-  z-index: 19;
   margin: 0;
   padding: 0.42rem 1rem;
   font-size: 0.78rem;
@@ -117,13 +123,10 @@ a:hover {
   background: rgba(7, 16, 25, 0.9);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--gold-line);
-  transition: top 0.22s ease, color 0.15s ease;
+  transition: color 0.15s ease;
 }
 .top-fit-dock[hidden] {
   display: none;
-}
-.topbar.is-scroll-hidden + .top-fit-dock {
-  top: 0;
 }
 .top-fit-dock:hover,
 .top-fit-dock:focus-visible {
@@ -136,6 +139,7 @@ a:hover {
 
 @media (prefers-reduced-motion: reduce) {
   .topbar,
+  .top-fit-nav,
   .top-fit-dock { transition: none; }
 }
 
