@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: cardfitsg-${{ github.workflow }}-${{ github.ref }}
+  group: cardfitsg-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
