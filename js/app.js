@@ -667,7 +667,7 @@
     const label = `Top fit · ${p.card.name} · S$${fmt(p.net)} · ${(p.effectiveRate * 100).toFixed(2)}%`;
     dock.hidden = false;
     dock.textContent = label;
-    if (typeof dock.setAttribute === "function") dock.setAttribute("aria-label", `Jump to top fit: ${p.card.name}`);
+    if (typeof dock.setAttribute === "function") dock.setAttribute("aria-label", `${label}. Jump to results`);
   }
 
   function paintRankedList(result) {
