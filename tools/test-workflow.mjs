@@ -14,10 +14,10 @@ assert.match(workflow, /^\s{2}workflow_dispatch:\s*$/m, "CI remains manually dis
 assert.match(workflow, /permissions:\s*\n\s+contents:\s*read/, "CI has read-only repository access");
 assert.match(
   workflow,
-  /group:\s*cardfitsg-\$\{\{ github\.workflow \}\}-\$\{\{ github\.ref \}\}/,
-  "duplicate and stale runs share a ref-scoped group",
+  /group:\s*cardfitsg-\$\{\{ github\.workflow \}\}-\$\{\{ github\.event_name \}\}-\$\{\{ github\.ref \}\}/,
+  "concurrency groups are scoped by workflow, event, and ref",
 );
-assert.match(workflow, /cancel-in-progress:\s*true/, "new work cancels stale work on the same ref");
+assert.match(workflow, /cancel-in-progress:\s*true/, "new runs cancel in-progress runs in the same group");
 assert.match(workflow, /timeout-minutes:\s*5/, "the hosted gate has a five-minute bound");
 assert.match(workflow, /actions\/checkout@v7/, "CI uses checkout v7");
 assert.match(workflow, /actions\/setup-node@v7/, "CI uses setup-node v7");
