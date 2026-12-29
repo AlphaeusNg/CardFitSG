@@ -1,6 +1,10 @@
 # CardFitSG continuous improvement log
 
-Last updated: 2026-12-10
+Last updated: 2026-12-29
+
+## 2026-12-29 — Catalog refresh
+
+Extended the OCBC 365 and INFINITY welcome offers through 28 February 2027 and clarified the SC Simply Cash Amazon shares application dates. Next review is due 5 January 2027. Version 2026.12.29.1.
 
 ## 2026-12-10 — Installable app icon
 

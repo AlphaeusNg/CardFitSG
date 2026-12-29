@@ -2,9 +2,9 @@
   "meta": {
     "currency": "SGD",
     "market": "Singapore",
-    "asOf": "2026-12-09",
-    "reviewBy": "2026-12-28",
-    "ratesNote": "Rates, fees and modeled offers reviewed against official issuer pages and terms on 2026-12-09. OCBC 365 earns a dated S$365 welcome award for applications from 1 November to 31 December 2026 (S$800 qualifying spend within 60 days); October applications retain S$300. OCBC INFINITY's S$288 bonus cap offer runs through 31 December 2026. UOB Absolute's Samsonite gift ended 30 November 2026 and UOB lists no replacement. AMEX retains 3% for six months on up to S$5,000. No card-only signup award is modeled for SC Simply Cash or UOB One. The revised OCBC 365 earn rates and S$160 cap apply from 1 November 2026 by posting date; Watsons 3% ends 31 March 2027. Generic estimates apply earn terms in force on the calculation date to the whole horizon. Category-specific, registered and bundled-account offers are excluded unless explicitly modeled. Verify qualifying spend, application channel and current terms before applying.",
+    "asOf": "2026-12-29",
+    "reviewBy": "2027-01-05",
+    "ratesNote": "Rates, fees and modeled offers reviewed against official issuer pages and terms on 2026-12-29. OCBC 365 earns a dated S$365 welcome award for applications from 1 November 2026 to 28 February 2027 (S$800 qualifying spend within 60 days); October applications retain S$300. OCBC INFINITY's S$288 bonus cap offer runs through 28 February 2027. UOB Absolute's Samsonite gift ended 30 November 2026 and UOB lists no replacement. AMEX retains 3% for six months on up to S$5,000. No card-only signup award is modeled for SC Simply Cash or UOB One. The revised OCBC 365 earn rates and S$160 cap apply from 1 November 2026 by posting date; Watsons 3% ends 31 March 2027. Generic estimates apply earn terms in force on the calculation date to the whole horizon. Category-specific, registered and bundled-account offers are excluded unless explicitly modeled. Verify qualifying spend, application channel and current terms before applying.",
     "disclaimer": "Rates, promos, and fees change. Always verify on the issuer's official page before applying. This tool is educational, not financial advice.",
     "sources": [
       "https://www.ocbc.com/personal-banking/cards/infinity-unlimited-cashback-card.page",
@@ -31,13 +31,13 @@
       "fussFreeScore": 95,
       "acceptanceScore": 92,
       "signup": {
-        "activeThrough": "2026-12-31",
+        "activeThrough": "2027-02-28",
         "minSpend": 2000,
         "windowDays": 60,
         "newToIssuerMonths": 12,
         "termsUrl": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/tncs-ocbc-cc-welcome-gift-promotion-oct-2026.pdf",
         "cashReward": 288,
-        "notes": "OCBC welcome promotion 1 October to 31 December 2026: new OCBC principal cardmembers with no current OCBC credit card and none in the prior 12 months earn a 14.4% bonus (16% total) on the first S$2,000 qualifying spend within 60 days of approval, bonus capped at S$288, no minimum spend. Apply through OCBC-domain websites, the OCBC app or branches; third-party applications are excluded. Approval must follow within 30 days of application. Cancelling within 12 months may trigger gift clawback. Modeled conservatively as S$288 once S$2,000 is spent inside 60 days; a partial bonus on smaller spend is not counted. Confirm live T&Cs."
+        "notes": "OCBC welcome promotion 1 October 2026 to 28 February 2027: new OCBC principal cardmembers with no current OCBC credit card and none in the prior 12 months earn a 14.4% bonus (16% total) on the first S$2,000 qualifying spend within 60 days of approval, bonus capped at S$288, no minimum spend. Apply through OCBC-domain websites, the OCBC app or branches; third-party applications are excluded. Approval must follow within 30 days of application. Cancelling within 12 months may trigger gift clawback. Modeled conservatively as S$288 once S$2,000 is spent inside 60 days; a partial bonus on smaller spend is not counted. Confirm live T&Cs."
       },
       "exclusionsNote": "Standard bank exclusions may apply; verify qualifying spend definitions.",
       "pros": ["True flat cashback", "No monthly minimum", "No earn cap advertised", "Strong signup for large near-term spend"],
@@ -122,7 +122,7 @@
         "windowDays": null,
         "newToIssuerMonths": 12,
         "cashReward": 0,
-        "notes": "The April 2025 to September 2026 new-to-SC card promotion (S$100 cashback plus Samsonite) ended on 30 September 2026. Spend and Save runs from 1 October 2026 to 1 February 2027 and offers Amazon shares. Up to three shares require S$1,000 Simply Cash spend, S$50,000 in fresh funds in a Bonus$aver account and a new SC Online Trading account within 30 days. The S$20,000 fresh-funds tier earns one share. No card-only signup value is modeled."
+        "notes": "The April 2025 to September 2026 new-to-SC card promotion (S$100 cashback plus Samsonite) ended on 30 September 2026. Spend and Save runs from 1 October 2026 to 1 February 2027; under its Amazon terms, Amazon shares are offered for applications from 26 November 2026 to 1 February 2027. Up to three shares require S$1,000 Simply Cash spend, S$50,000 in fresh funds in a Bonus$aver account and a new SC Online Trading account within 30 days. The S$20,000 fresh-funds tier earns one share. No card-only signup value is modeled."
       },
       "exclusionsNote": "Standard exclusions may apply.",
       "pros": ["Simple flat cashback", "No monthly minimum", "Widely accepted"],
@@ -224,14 +224,14 @@
       "fussFreeScore": 40,
       "acceptanceScore": 92,
       "signup": {
-        "activeThrough": "2026-12-31",
+        "activeThrough": "2027-02-28",
         "minSpend": 800,
         "windowDays": 60,
         "newToIssuerMonths": 12,
         "termsUrl": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/tncs-ocbc-cc-welcome-gift-promotion-oct-2026.pdf",
         "cashReward": 300,
         "cashRewardSchedule": [{ "effectiveFrom": "2026-11-01", "cashReward": 365 }],
-        "notes": "OCBC welcome promotion 1 October to 31 December 2026: new OCBC principal cardmembers with no current OCBC credit card and none in the prior 12 months receive S$300 cashback for October applications or S$365 for applications from 1 November to 31 December, after S$800 qualifying spend within 60 days of approval. Apply through OCBC-domain websites, the OCBC app or branches; third-party applications are excluded. Approval must follow within 30 days of application. Cancelling within 12 months may trigger gift clawback."
+        "notes": "OCBC welcome promotion 1 October 2026 to 28 February 2027: new OCBC principal cardmembers with no current OCBC credit card and none in the prior 12 months receive S$300 cashback for October applications or S$365 for applications from 1 November 2026 to 28 February 2027, after S$800 qualifying spend within 60 days of approval. Apply through OCBC-domain websites, the OCBC app or branches; third-party applications are excluded. Approval must follow within 30 days of application. Cancelling within 12 months may trigger gift clawback."
       },
       "exclusionsNote": "Rates shown apply to transactions posted until 31 October 2026; the dated rateSchedule switches to OCBC's revised categories, rates and cap from 1 November 2026. The S$800/S$1,600 spend tiers and S$80/S$160 caps apply to the listed lifestyle categories. The separate 1% marketing-expense rate (0.5% on advertising instalments) has no minimum spend and no cap; generic-spend rankings do not add it.",
       "pros": ["6% petrol", "5% dining", "3% on groceries, transport and selected recurring spend"],

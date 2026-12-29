@@ -117,17 +117,17 @@ console.log("CardFitSG engine tests\n");
   );
 }
 
-// Official issuer audit snapshot (2026-12-09)
+// Official issuer audit snapshot (2026-12-29)
 {
   const byId = Object.fromEntries(db.cards.map((card) => [card.id, card]));
-  assert(db.meta.asOf === "2026-12-09", "catalog audit date is current");
-  assert(db.meta.reviewBy === "2026-12-28", "catalog review precedes the earliest offer end");
+  assert(db.meta.asOf === "2026-12-29", "catalog audit date is current");
+  assert(db.meta.reviewBy === "2027-01-05", "catalog review precedes the earliest offer end");
   assert(
     db.meta.sources.length === 6 && db.meta.sources.every((source) => /ocbc\.com|uob\.com\.sg|americanexpress\.com|sc\.com/.test(source)),
     "catalog cites one official issuer source per card"
   );
   assert(byId["ocbc-infinity"].network === "Mastercard", "Infinity uses the official Mastercard network");
-  assert(byId["ocbc-infinity"].signup.activeThrough === "2026-12-31", "Infinity October–December 2026 welcome window is current");
+  assert(byId["ocbc-infinity"].signup.activeThrough === "2027-02-28", "Infinity October 2026–February 2027 welcome window is current");
   assert(
     byId["ocbc-infinity"].signup.cashReward === 288 &&
       byId["ocbc-infinity"].signup.minSpend === 2000 &&
@@ -192,7 +192,7 @@ console.log("CardFitSG engine tests\n");
   );
   assert(byId["ocbc-365"].feeWaiverYears === 2, "OCBC 365 has a two-year fee waiver");
   assert(byId["ocbc-365"].signup.cashReward === 300, "OCBC 365 October base welcome cash is retained");
-  assert(byId["ocbc-365"].signup.activeThrough === "2026-12-31", "OCBC 365 signup window is current");
+  assert(byId["ocbc-365"].signup.activeThrough === "2027-02-28", "OCBC 365 signup window is current");
   assert(
     byId["uob-one"].signup.cashReward === 0 &&
       byId["uob-one"].signup.giftValueEst == null &&
@@ -1324,7 +1324,7 @@ function assertReconciled(score, msg) {
 {
   const card = db.cards.find(card => card.id === "ocbc-365");
   const scenario = { oneOff: 800, monthly: 0, months: 12, existingIssuers: [] };
-  for (const [asOf, expected] of [["2026-10-31", 300], ["2026-11-01", 365], ["2026-12-31", 365], ["2027-01-01", 0]]) {
+  for (const [asOf, expected] of [["2026-10-31", 300], ["2026-11-01", 365], ["2026-12-31", 365], ["2027-01-01", 365], ["2027-02-28", 365], ["2027-03-01", 0]]) {
     assert(E.scoreCard(card, { ...scenario, asOf }).signupCash === expected, `OCBC welcome award on ${asOf} is S$${expected}`);
   }
   assert(E.scoreCard(card, { ...scenario, asOf: "2026-11-04", existingIssuers: ["OCBC"] }).signupCash === 0, "November upsizing retains issuer exclusions");
@@ -1332,7 +1332,7 @@ function assertReconciled(score, msg) {
   const awardOnly = structuredClone(card);
   delete awardOnly.rateSchedule;
   assert(E.cardAsOf(awardOnly, "2026-11-04").signup.cashReward === 365, "welcome cash resolves without any earn-rate schedule");
-  const invalidSchedules = [[], {}, [null], [{ effectiveFrom: "2026-11-31", cashReward: 365 }], [{ effectiveFrom: "2026-11-01", cashReward: -1 }], [{ effectiveFrom: "2027-01-01", cashReward: 365 }], [{ effectiveFrom: "2026-11-01", cashReward: 365, minSpend: 0 }], [{ effectiveFrom: "2026-11-02", cashReward: 365 }, { effectiveFrom: "2026-11-01", cashReward: 365 }]];
+  const invalidSchedules = [[], {}, [null], [{ effectiveFrom: "2026-11-31", cashReward: 365 }], [{ effectiveFrom: "2026-11-01", cashReward: -1 }], [{ effectiveFrom: "2027-03-01", cashReward: 365 }], [{ effectiveFrom: "2026-11-01", cashReward: 365, minSpend: 0 }], [{ effectiveFrom: "2026-11-02", cashReward: 365 }, { effectiveFrom: "2026-11-01", cashReward: 365 }]];
   for (const schedule of invalidSchedules) {
     const invalid = structuredClone(db);
     invalid.cards.find(card => card.id === "ocbc-365").signup.cashRewardSchedule = schedule;
