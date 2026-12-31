@@ -133,6 +133,7 @@ assert.match(
 for (const inputId of ["oneOff", "monthly"]) {
   const input = new RegExp(`<input\\b[^>]*\\bid=["']${inputId}["'][^>]*>`, "i").exec(index)?.[0];
   assert(input, `${inputId} amount input exists`);
+  assert.match(input, /\bstep=["']any["']/i, `${inputId} accepts arbitrary spend increments`);
   assert.equal(
     /\bmax=["']([^"']+)["']/i.exec(input)?.[1],
     String(Number(maxSpend)),
