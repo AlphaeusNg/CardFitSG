@@ -38,11 +38,11 @@
     return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
   }
 
-  function earliestSignupActiveThrough(cards) {
+  function earliestSignupActiveThrough(cards, today) {
     let earliest = null;
     for (const card of cards || []) {
       const end = card?.signup?.activeThrough;
-      if (!isYmd(end)) continue;
+      if (!isYmd(end) || end < today) continue;
       if (earliest == null || end < earliest) earliest = end;
     }
     return earliest;
@@ -69,7 +69,7 @@
     let softEndingSoon = false;
     let softCopy = "";
     if (!overdue && isYmd(today) && Array.isArray(db?.cards)) {
-      const earliestEnd = earliestSignupActiveThrough(db.cards);
+      const earliestEnd = earliestSignupActiveThrough(db.cards, today);
       if (earliestEnd && typeof CardFitEngine !== "undefined" && CardFitEngine.daysUntil) {
         const daysLeft = CardFitEngine.daysUntil(earliestEnd, today);
         if (daysLeft != null && daysLeft >= 0 && daysLeft <= 10) {
