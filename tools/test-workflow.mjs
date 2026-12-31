@@ -29,4 +29,9 @@ assert.match(
 );
 assert.match(workflow, /run:\s*node tools\/catalog-freshness\.mjs/, "CI enforces the live catalog deadline");
 
-console.log("test-workflow.mjs: 14 CI policy assertions passed");
+assert.match(workflow, /^ +npm install .* playwright@\d+\.\d+\.\d+$/m, "CI pins a stable Playwright release");
+assert.match(workflow, /^ +run: python3 tools\/browser\/run-category-planner\.py$/m, "CI runs the browser harness");
+const runner = readFileSync(resolve(root, "tools/browser/run-category-planner.py"), "utf8");
+assert.match(runner, /\["node", "tools\/browser\/category-planner\.mjs"\]/, "the harness runs the category planner journey");
+
+console.log("test-workflow.mjs: 17 CI policy assertions passed");

@@ -27,10 +27,18 @@ Acceptance:
 Next priorities: preserve the 2026-10-30 official catalog review; consider a transaction-level eligibility checklist before integrating category scenarios with saved/share URLs; evaluate forecast month-by-month categories only after posting dates and future term changes are represented explicitly.
 
 
-Implementation shipped with version 2026.10.14.1. Validation: existing engine (285), freshness (19), workflow (14), app and site gates, the new planner arithmetic gate, individual JS syntax checks, and two real Chromium journeys at 1280px and 320px. Browser check command (with an existing Playwright install):
+Implementation shipped with version 2026.10.14.1. Validation: existing engine (285), freshness (19), workflow (14), app and site gates, the new planner arithmetic gate, individual JS syntax checks, and two real Chromium journeys at 1280px and 320px.
+
+CI runs the category planner journey in Chromium at 1280px and 320px. To repeat it from the repository root, install Playwright in a temporary directory and run the same server and journey command as CI:
 
 ```bash
-PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs node tools/browser/category-planner.mjs
+pw=$(mktemp -d)
+npm install --prefix "$pw" --no-save playwright@1.66.1
+"$pw/node_modules/.bin/playwright" install chromium
+export PLAYWRIGHT_MODULE="$pw/node_modules/playwright/index.mjs"
+python3 tools/browser/run-category-planner.py
 ```
 
-Serve the repo on port 8097, or set `CARDFIT_URL` to the local preview. The browser script covers unchanged ranked results, share URL and saved scenario, along with opt-in, posting-month changes, invalid allocations, advertising separation and viewport fit.
+CI adds `--with-deps` to the Chromium install for Linux system libraries. With an existing Playwright installation, set `PLAYWRIGHT_MODULE` to its absolute `index.mjs` path and run just the Python command. The server uses a free loopback port and stops after the journey.
+
+To test an existing preview, run `CARDFIT_URL=http://127.0.0.1:8097/ node tools/browser/category-planner.mjs` with the trailing slash. The browser script covers unchanged ranked results, share URL and saved scenario, along with opt-in, posting-month changes, invalid allocations, advertising separation and viewport fit.
