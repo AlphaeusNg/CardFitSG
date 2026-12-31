@@ -1,6 +1,10 @@
 # CardFitSG continuous improvement log
 
-Last updated: 2026-12-29
+Last updated: 2026-12-31
+
+## 2026-12-31 — Spend input validation
+
+Fixed browser validation that blocked Recalculate fit when one-off or monthly spend was not a multiple of S$50. Added a regression check for both inputs. Version 2026.12.31.1.
 
 ## 2026-12-29 — Catalog refresh
 
