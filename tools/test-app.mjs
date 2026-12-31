@@ -1125,6 +1125,34 @@ function sep30Catalog() {
 const sep30 = sep30Catalog();
 
 {
+  const fixture = sep30Catalog();
+  for (const card of fixture.cards) {
+    delete card.signup;
+    if (card.id === "ocbc-infinity" || card.id === "ocbc-365") {
+      card.signup = {
+        activeThrough: card.id === "ocbc-infinity" ? "2026-09-18" : "2026-09-25",
+        termsUrl: "https://www.ocbc.com/terms",
+        minSpend: 100,
+        cashReward: 10,
+      };
+    }
+  }
+  const bannerOn = async (todayYmd) => {
+    const result = await boot(
+      { ok: true, status: 200, async json() { return structuredClone(fixture); } },
+      { todayYmd }
+    );
+    assert.deepEqual(result.errors, []);
+    return result.elements["catalog-review-banner"];
+  };
+  const upcoming = await bannerOn("2026-09-20");
+  assert.match(upcoming.textContent, /earliest 2026-09-25 SGT · 5 days left/, "expired offers do not mask upcoming offers");
+  assert.equal(upcoming.hidden, false);
+  assert.match((await bannerOn("2026-09-25")).textContent, /earliest 2026-09-25 SGT · 0 days left/);
+  assert.equal((await bannerOn("2026-09-26")).hidden, true, "all offers have expired");
+}
+
+{
   const result = await boot(
     {
       ok: true,

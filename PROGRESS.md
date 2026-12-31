@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-31
 
+## 2026-12-31 — Upcoming signup expiry notice
+
+Fixed the 10-day notice so expired signup offers no longer hide the next deadline. Added regression checks for overlapping deadlines, offers ending today, and all offers expired. Version 2026.12.31.3.
+
 ## 2026-12-31 — Saved scenario keyboard focus
 
 Kept keyboard focus on saved scenario actions after Use and Singapore date refreshes. Remove now focuses the next or previous action, or the scenario name field when the list is empty. Added regression checks for these transitions. Version 2026.12.31.2.
