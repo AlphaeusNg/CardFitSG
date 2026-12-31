@@ -225,6 +225,33 @@ async function boot(
   { existingCardIds = [], recentIssuers = [], savedScenario, search = "", todayYmd, timerImpl = setTimeout, deferRaf = false } = {}
 ) {
   const { document, elements } = makeDocument(existingCardIds, recentIssuers);
+  const list = elements["named-scenario-list"];
+  document.body = makeElement();
+  document.activeElement = document.body;
+  function focus(options) {
+    document.activeElement = this;
+    this.focusOptions = options;
+  }
+  elements["scenario-name"].focus = elements.monthly.focus = focus;
+  let buttons = [];
+  let markup = "";
+  list.contains = (node) => buttons.includes(node);
+  list.querySelectorAll = (selector) => buttons.filter((button) => button.matches(selector));
+  Object.defineProperty(list, "innerHTML", {
+    get() { return markup; },
+    set(html) {
+      if (list.contains(document.activeElement)) document.activeElement = document.body;
+      markup = html;
+      buttons = Array.from(html.matchAll(/<button [^>]*?(data-(?:use|remove)-scenario)="([^"]+)"/g),
+        ([, attr, id]) => makeElement({
+          focus,
+          hasAttribute(name) { return name === attr; },
+          getAttribute(name) { return name === attr ? id : null; },
+          matches(selector) { return selector === `[${attr}]`; },
+          closest(selector) { return this.matches(selector) ? this : null; },
+        }));
+    },
+  });
   const errors = [];
   const scenarios = [];
   const recommendations = [];
@@ -1794,6 +1821,45 @@ function displayedFeeCents(html) {
     assert.equal(written, false, "invalid JSON shapes cannot be overwritten by a save");
     assert.equal(store.deleteNamed(invalid, "n1").reason, "storage");
   }
+}
+
+// Replacing the saved list detaches the focused button, including at midnight.
+{
+  let today = "2026-12-30";
+  const { elements, sandbox } = await boot(
+    { ok: true, status: 200, async json() { return structuredClone(catalog); } },
+    { todayYmd: () => today }
+  );
+  const { document, window: { CardFitApp: app } } = sandbox;
+  for (const name of ["A", "B", "C", "D"]) app.saveNamedScenario(name);
+  const list = elements["named-scenario-list"];
+  const actions = (type) => list.querySelectorAll(`[data-${type}-scenario]`);
+  function activate(button) {
+    button.focus();
+    document.dispatch("click", { target: button });
+    assert.ok(!list.contains(button), "activation rebuilds the list");
+  }
+  function checkFocus(expected, message) {
+    assert.equal(document.activeElement, expected, message);
+    assert.equal(expected.focusOptions.preventScroll, true);
+  }
+  activate(actions("use")[1]);
+  checkFocus(actions("use")[1], "Use retains focus on the same scenario");
+  app.deleteNamedScenario(actions("remove")[0].getAttribute("data-remove-scenario"));
+  checkFocus(actions("use")[0], "focus follows the scenario when its position changes");
+  actions("remove")[1].focus();
+  today = "2026-12-31";
+  assert.equal(app.refreshIfMarketDateChanged(), true);
+  checkFocus(actions("remove")[1], "date refresh retains the focused action");
+  elements.monthly.focus();
+  app.run();
+  assert.equal(document.activeElement, elements.monthly, "reranking leaves outside focus alone");
+  activate(actions("remove")[1]);
+  checkFocus(actions("remove")[1], "Remove prefers the next scenario");
+  activate(actions("remove")[1]);
+  checkFocus(actions("remove")[0], "Remove falls back to the previous scenario");
+  activate(actions("remove")[0]);
+  checkFocus(elements["scenario-name"], "empty list returns focus to the name field");
 }
 
 // Welcome award boundaries reach the displayed recommendation, including rollover.

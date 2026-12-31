@@ -875,6 +875,13 @@
   function renderNamedScenarioList() {
     const list = $("#named-scenario-list");
     if (!list) return;
+    const active = document.activeElement;
+    const action = list.contains(active)
+      ? ["data-use-scenario", "data-remove-scenario"].find((attr) => active.hasAttribute(attr))
+      : null;
+    const scenarioId = action && active.getAttribute(action);
+    const index = action && Array.from(list.querySelectorAll(`[${action}]`)).indexOf(active);
+
     const saved = readNamedScenarios();
     list.innerHTML = saved
       .map(
@@ -888,6 +895,13 @@
         </li>`
       )
       .join("");
+
+    if (action) {
+      const buttons = Array.from(list.querySelectorAll(`[${action}]`));
+      const same = buttons.find((button) => button.getAttribute(action) === scenarioId);
+      const target = same || buttons[index] || buttons[index - 1] || $("#scenario-name");
+      target?.focus({ preventScroll: true });
+    }
   }
 
   function renderAssumptionSelects() {
