@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-31
 
+## 2026-12-31 — Saved scenario keyboard focus
+
+Kept keyboard focus on saved scenario actions after Use and Singapore date refreshes. Remove now focuses the next or previous action, or the scenario name field when the list is empty. Added regression checks for these transitions. Version 2026.12.31.2.
+
 ## 2026-12-31 — Spend input validation
 
 Fixed browser validation that blocked Recalculate fit when one-off or monthly spend was not a multiple of S$50. Added a regression check for both inputs. Version 2026.12.31.1.
